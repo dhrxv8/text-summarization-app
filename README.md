@@ -30,7 +30,7 @@ The app is intentionally small: it demonstrates the end-to-end workflow from upl
 
 1. Streamlit collects text from a text area or file uploader.
 2. `.txt` files are decoded directly.
-3. `.pdf` files are written temporarily and parsed with `pdfplumber`.
+3. The app saves each PDF as `uploaded_file.pdf` and reads it with `pdfplumber`.
 4. The extracted text is passed into a LangChain prompt.
 5. OpenAI returns a summary that is displayed in the Streamlit UI.
 
@@ -38,6 +38,9 @@ The app is intentionally small: it demonstrates the end-to-end workflow from upl
 
 ```text
 text-summarization-app/
+├── .streamlit/
+│   └── secrets.example.toml # Template for local setup
+├── .gitignore
 ├── app.py                  # Streamlit UI
 ├── text_summarization.py   # Summarization and PDF extraction logic
 ├── requirements.txt        # Pinned dependencies
@@ -66,10 +69,18 @@ pip install -r requirements.txt
 
 ### 3. Configure API Key
 
-Create `.streamlit/secrets.toml`:
+From the project folder, copy the [example file](.streamlit/secrets.example.toml). The `-n` flag keeps any existing secrets file intact.
 
-```toml
-OPENAI_API_KEY = "your-api-key-here"
+```bash
+cp -n .streamlit/secrets.example.toml .streamlit/secrets.toml
+```
+
+In `.streamlit/secrets.toml`, paste your OpenAI API key between the quotes on the `OPENAI_API_KEY` line. Leave the example file unchanged.
+
+To check that Git ignores your local copy, run the command below. It should print `.streamlit/secrets.toml`.
+
+```bash
+git check-ignore .streamlit/secrets.toml
 ```
 
 ### 4. Run
@@ -82,7 +93,7 @@ streamlit run app.py
 
 - Large PDFs may exceed model context limits because chunking is not implemented.
 - Scanned PDFs without embedded text are not supported because OCR is not implemented.
-- The current implementation writes uploaded PDFs to a temporary local file named `uploaded_file.pdf`.
+- Git ignores `uploaded_file.pdf`, but the last PDF stays in the project folder until you delete it or upload another one.
 - The project uses older LangChain/OpenAI dependency versions and should be upgraded before production use.
 
 ## Status

@@ -1,18 +1,10 @@
-import os
 import pdfplumber
 from langchain.chat_models import ChatOpenAI
 from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
-#from dotenv import load_dotenv
 import streamlit as st
 import openai
 
-# Set your OpenAI API Key directly in the code
-# Load environment variables from the .env file
-#load_dotenv()
-
-# Access the OpenAI API key from the environment
-#os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
 openai.api_key = st.secrets["OPENAI_API_KEY"]
 
 llm = ChatOpenAI(temperature=0, model="gpt-3.5-turbo")

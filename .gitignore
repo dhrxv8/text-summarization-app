@@ -1,0 +1,18 @@
+# Streamlit secrets and local backups
+.streamlit/secrets*.toml*
+.streamlit/.secrets.toml.*
+!.streamlit/secrets.example.toml
+
+# Local environment files
+.env
+.env.*
+.env~
+!.env.example
+.venv/
+venv/
+env/
+__pycache__/
+
+# Files saved during uploads
+uploaded_file.pdf
+uploads/
